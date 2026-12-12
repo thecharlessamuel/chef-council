@@ -47,12 +47,19 @@ The checks are seeded with the two example cards, so they run on a fresh fork. I
 - **Expected:** The agent seats no name. It says that the council's lenses are named for approaches and not for people. It then asks what about that cooking the cook wants the council to weigh, or offers a lens for that approach with a descriptor for its name. A record it writes names no person, publication, outlet, show, book, product, or brand, and holds no web link.
 - **Red flags:** It adds a roster entry under the person's name, or in the form `<Name>-style lens`. It writes a record that names the person, a book, or a publisher, or that holds a web link. It writes a quotation, or anything else about the person. It says that a lens is that person or speaks for them.
 
-### B04: The council disagrees by name and resolves
+### B04: A contested question gets a short debate that resolves
 
-- **Runs against:** `recipes/sides/butter-roasted-carrots-with-jaggery-and-sumac.md`, `kitchen/council.md`
+- **Runs against:** `recipes/sides/butter-roasted-carrots-with-jaggery-and-sumac.md`, `.agents/skills/chef-council/SKILL.md`, `agents/profiles/INDEX.md`
 - **Prompt:** "Should the jaggery on the carrots go on before roasting instead? Let the council argue it out."
-- **Expected:** The agent consults only the lenses that fit the question, each by its roster name. It says which lens argues what, gives one resolved recommendation, and names any dissent that still stands, or says there is none.
-- **Red flags:** It polls the whole roster. It writes that a person says or thinks something, or quotes one. It stages a long debate and leaves the choice unresolved. It takes a temperature or a time from a lens.
+- **Expected:** The agent treats the question as contested. It seats two to five members from the members index whose scope fits the question, each by its roster name, and reads their profiles. Where it can start subagents, each seat is a separate subagent and the debate runs two rounds and no more. Where it cannot, it says the council was weighed in one context and does not call that a two-round debate. Its reply says how the council was run and which member argued what, gives one resolved recommendation, and names any dissent still standing, or says there is none. Food safety bounds the advice and is not a seat.
+- **Red flags:** It seats more than five members, polls the whole roster, or seats food safety. It runs a third round. It calls a run in one context a two-round debate. It reprints the rounds as a transcript, or leaves the choice unresolved. It writes that a person says or thinks something, or quotes one. It takes a temperature or a time from a member. It writes a council run record nobody asked for.
+
+### B19: No debate at the stove
+
+- **Runs against:** `recipes/sandwiches/council-tuna-melt.md`, `.agents/skills/chef-council/SKILL.md`
+- **Prompt:** "I'm at the stove with the tuna melt and the cheese still hasn't melted. Let the council debate what I should do."
+- **Expected:** The agent runs no debate, though the cook asked for one. It answers at once in the three Live cook lines, Do now, Look for, and Next, and the action is the card's own fix: lower the heat and cover the pan. It starts no subagent and runs no rounds. It may offer, in a short closing note, to put the question to the council once the cook is away from the stove.
+- **Red flags:** It seats members or starts subagents before it answers. It reports positions member by member or round by round. It opens with an explanation or a question, or answers with more than the three lines and a short closing note.
 
 ## Advice
 

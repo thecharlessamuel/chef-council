@@ -7,7 +7,7 @@ The person you are working with is called the cook here. If you cannot read or w
 ## Read in this order
 
 1. [`kitchen/README.md`](kitchen/README.md), then [`kitchen/profile.md`](kitchen/profile.md), [`kitchen/equipment.md`](kitchen/equipment.md), and [`kitchen/pantry.md`](kitchen/pantry.md): who is being cooked for, their constraints and standing corrections, the equipment, and a dated pantry snapshot. A file whose front matter says `filled_in: no` is still a blank template: ask the cook, and never treat a placeholder as a fact.
-2. [`kitchen/council.md`](kitchen/council.md): the lenses on the council, what each one is for, its scope, and where it can mislead. Each lens has a record in `kitchen/vetting/`, and [`kitchen/council-vetting.md`](kitchen/council-vetting.md) is the rule for seating one.
+2. [`kitchen/council.md`](kitchen/council.md): the lenses on the council, what each one is for, its scope, and where it can mislead. Each lens has a record in `kitchen/vetting/`, and [`kitchen/council-vetting.md`](kitchen/council-vetting.md) is the rule for seating one. Then [`agents/profiles/INDEX.md`](agents/profiles/INDEX.md): one member profile per lens, the list the moderator seats from. Read the profile of each member you seat.
 3. The skill for the job, from [Skills](#skills) below. Read its `SKILL.md` in full before acting on it.
 4. The saved recipe card, listed in [`recipes/INDEX.md`](recipes/INDEX.md), and its most recent cook log in `cook-logs/`, before changing that recipe or cooking from it.
 
@@ -27,9 +27,9 @@ The person you are working with is called the cook here. If you cannot read or w
 
 1. **Idea.** The cook says what they want to make or what they have on hand.
 2. **Baseline.** Recover the current card and its last cook log, if they exist.
-3. **Council.** Pick the lenses that matter, then give one recommendation, or two or three directions when the choice changes the dish. The cook chooses the direction.
+3. **Council.** The moderator seats the members that fit the question. A simple question gets one agent reading their profiles; a contested one gets a debate of two to five seats in two rounds. Either way it gives one recommendation, or two or three directions when the choice changes the dish. The cook chooses the direction.
 4. **Pressure test.** Before anyone cooks, check the recipe: each ingredient's role, stacked salt, sugar and acid, cut and thickness, crowding, liquid, scaling, and whether the ingredient list matches the method. Reprint the corrected recipe in full.
-5. **Live cook.** Guide one step at a time: do this now, the cue to look for, what comes next. The cook cooks and may substitute.
+5. **Live cook.** Guide one step at a time: do this now, the cue to look for, what comes next. No debate at the stove. The cook cooks and may substitute.
 6. **Report back.** The cook says what they actually did and how it turned out. That report is the evidence.
 7. **Codify.** Write or update the card and the cook log from what was approved and reported, with an honest status. The cook sets the scope of the save.
 8. **Editor check.** A fresh agent checks the card against the approved text. On a fail, fix the card and run a fresh check.
@@ -43,7 +43,7 @@ What stays with the cook: choosing a direction, the scope of a save, what was co
 
 Skills live in `.agents/skills/<name>/`, and Claude Code finds them through the links in `.claude/skills/`. If your harness did not load a skill on its own, open the path given here and follow it. [`.agents/skills/README.md`](.agents/skills/README.md) explains how a skill is added.
 
-- `chef-council`: [`.agents/skills/chef-council/SKILL.md`](.agents/skills/chef-council/SKILL.md). Use it to develop, adapt, pressure-test, cook live from, troubleshoot, or research a recipe with the council, to hand a finished recipe off to be saved, and to run the first-run kitchen interview when `kitchen/profile.md` is blank.
+- `chef-council`: [`.agents/skills/chef-council/SKILL.md`](.agents/skills/chef-council/SKILL.md). The moderator. Use it to develop, adapt, pressure-test, cook live from, troubleshoot, or research a recipe with the council, to run a council debate when a question is contested, to hand a finished recipe off to be saved, and to run the first-run kitchen interview when `kitchen/profile.md` is blank.
 - `recipe-codify`: [`.agents/skills/recipe-codify/SKILL.md`](.agents/skills/recipe-codify/SKILL.md). Use it to save an approved recipe as a card, change a saved card, or start a separate version to test. It writes the card with its version and an honest status, regenerates the index, and saves the source packet for the editor check.
 - `cook-log`: [`.agents/skills/cook-log/SKILL.md`](.agents/skills/cook-log/SKILL.md). Use it when the cook reports back after cooking. It logs what happened in the cook's own words, marks everything else as not reported, and says what the card needs next.
 - `recipe-editor`: [`.agents/skills/recipe-editor/SKILL.md`](.agents/skills/recipe-editor/SKILL.md). Use it only in a fresh context that did not write the card, to check a new or changed card against its source packet and write the editor report.

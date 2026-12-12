@@ -7,6 +7,7 @@ No lens is a real person, and none stands for one. Nothing a lens argues is a qu
 ## How the council argues
 
 - **Relevance first.** Consult the lenses whose job fits the question. The core lenses are the default. A specialist joins only when the dish is in its scope.
+- **A moderator runs the table.** The `chef-council` skill is the moderator: it seats members from [`agents/profiles/INDEX.md`](../agents/profiles/INDEX.md), where each lens below has a member profile. A simple question gets one agent reading the profiles that fit. A contested question gets a debate of two to five seats and two rounds, each seat its own subagent where the tool supports one and one context otherwise. A run in one context has no rounds, so it is never recorded as a two-round debate. No debate during a live cook.
 - **Lenses, not people.** Attribute advice to the lens, by the name it has below. Never write that a person says, thinks, or would do something, and never invent a quotation.
 - **Stay inside the record.** A lens does not argue outside its scope. When no seated lens covers a question, say so instead of stretching one.
 - **Standards, not lenses, for numbers.** A safe temperature, a ratio, a pressure-cooker minimum, or a nutrition figure comes from a cited standard, a tested source, or the equipment manual. Food safety is a constraint on every lens, not a seat.
