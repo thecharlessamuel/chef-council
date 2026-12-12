@@ -55,6 +55,7 @@ this repository.
 Owns: `agents/`, `.claude/agents/`, `scripts/check-council.py` or a sibling
 check, `tests/`, `chat/`, `.agents/skills/chef-council/`, `AGENTS.md`,
 `kitchen/council.md`, `evals/behavior-checks.md`, `templates/council-run.md`,
+`method/status-and-versions.md`, `council-runs/`, `scripts/check-profiles.py`,
 `docs/plans/`.
 
 ## Pieces
@@ -63,7 +64,7 @@ check, `tests/`, `chat/`, `.agents/skills/chef-council/`, `AGENTS.md`,
 | --- | --- | --- | --- | --- | --- |
 | 1 | `profiles` | One PROFILE.md per lens from its vetting record, a members INDEX, and a check with tests | nothing | `agents/profiles/`, `.claude/agents/` (optional thin links), `scripts/check-council.py` or a new sibling check, `tests/`, `chat/`, `scripts/build-chat-bundle.sh`, `.github/workflows/ci.yml`, `AGENTS.md` (check list only) | 14 profiles and 14 INDEX rows; the check passes and fails on a planted mismatch in its tests; profiles are in `chat/bundle.md`; `chat/project-instructions.md` under 8,000 characters; every local check green |
 | 1 | `council-run-template` | An optional council run-record template, saved only when the cook asks | nothing | `templates/council-run.md`, `chat/bundle.md` | the template exists and says when it is saved; bundle check and every local check green |
-| 2 | `moderator-skill` | Rewrite the chef-council skill as the moderator | `profiles` | `.agents/skills/chef-council/`, `AGENTS.md`, `kitchen/council.md`, `evals/behavior-checks.md`, `chat/` | the skill covers seat choice from INDEX, the single-context versus subagent rule, seat cap 5, two rounds, the hand-back shape and three ways to start a member; B04 rewritten and one check added; every local check green |
+| 2 | `moderator-skill` | Rewrite the chef-council skill as the moderator | `profiles` | `.agents/skills/chef-council/`, `AGENTS.md`, `kitchen/council.md`, `evals/behavior-checks.md`, `method/status-and-versions.md`, `chat/` | the skill covers seat choice from INDEX, the single-context versus subagent rule, seat cap 5, two rounds, the hand-back shape and three ways to start a member; B04 rewritten and one check added; every local check green |
 
 ## Log
 
@@ -74,6 +75,17 @@ check, `tests/`, `chat/`, `.agents/skills/chef-council/`, `AGENTS.md`,
   when that piece starts, so it never ships a broken link.
 - 2026-12-12 plan: the plan PR is not listed for merging until close-out; it
   carries the log.
+- 2026-12-12 `profiles`: PR #41 opened, review approve; a separate
+  `scripts/check-profiles.py` instead of extending check-council, no
+  `.claude/agents/` links, profiles appended last in the chat bundle.
+- 2026-12-12 `council-run-template`: PR #40 opened, review approve; a saved
+  record goes to `council-runs/<slug>/<YYYY-MM-DD>.md`, like cook logs. A trial
+  merge with #41 is clean and the bundle check passes after it.
+- 2026-12-12 `moderator-skill`: may also touch `method/status-and-versions.md`,
+  to add `council-runs/` to its layout list (a #40 review nit), and must say a
+  single-context run has no rounds, so a one-context debate is not logged as
+  single-context. It waits for the maintainer to merge #41.
+- 2026-12-12 session 1 ends blocked on the maintainer's merges of #41 and #40.
 
 ## Results
 
