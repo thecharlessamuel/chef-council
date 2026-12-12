@@ -5,7 +5,7 @@ Use this folder when your assistant is a chat app that cannot read this reposito
 ## What is here
 
 - [`project-instructions.md`](project-instructions.md) is the text you paste into the app's instructions field. It is the one set of instructions for every chat app. The steps on this page only say where to paste it: they add nothing to it and change nothing in it. To change how your chat behaves, edit that file first, then paste it again everywhere you use it. It stays under 8,000 characters so that it fits an instructions field, and a test fails when it does not.
-- [`bundle.md`](bundle.md) is the knowledge file you upload. It holds your kitchen files, the skills, the method pages, and the templates in one file. It is generated, so never edit it: run `scripts/build-chat-bundle.sh` from the repository root, which prints `chat bundle written:` and the number of files.
+- [`bundle.md`](bundle.md) is the knowledge file you upload. It holds your kitchen files, the skills, the method pages, the templates, and the member profiles in one file. It is generated, so never edit it: run `scripts/build-chat-bundle.sh` from the repository root, which prints `chat bundle written:` and the number of files.
 
 Your recipe cards and cook logs are not in the bundle, because they change more often than the rest. Upload or paste the ones you want the chat to work on.
 
@@ -33,7 +33,7 @@ Apps rename their screens. When a name above is not there, look for the place th
 
 ## Keep it current
 
-- After you change anything in `kitchen/`, a skill, `method/`, or `templates/`, run `scripts/build-chat-bundle.sh` again and upload the new `bundle.md` in place of the old one. The chat only knows the copy you uploaded.
+- After you change anything in `kitchen/`, a skill, `method/`, `templates/`, or `agents/profiles/`, run `scripts/build-chat-bundle.sh` again and upload the new `bundle.md` in place of the old one. The chat only knows the copy you uploaded.
 - `scripts/build-chat-bundle.sh --check` prints `chat bundle checked:` when `bundle.md` matches the files it is built from, and `chat bundle is out of date:` when it does not. CI runs it on every pull request, so a change to one of those files without a rebuilt bundle fails the checks.
 - After you change `project-instructions.md`, paste it again.
 - If you uploaded a recipe card or a cook log as a file, replace it after every change to it, or remove it and paste the current one when you need it. The chat trusts the copy it has.

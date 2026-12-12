@@ -55,6 +55,7 @@ Skills live in `.agents/skills/<name>/`, and Claude Code finds them through the 
 - Before opening a pull request, run the checks CI runs:
   - `python3 scripts/check-skills.py`: every skill has its link and its line above.
   - `python3 scripts/check-council.py`: the council roster matches the vetting records.
+  - `python3 scripts/check-profiles.py`: each seated lens has a member profile that links its record, and the members index has one row per profile.
   - `python3 scripts/check-names.py`: no removed name is back.
   - `python3 -m unittest discover -s tests -v`: the tests for the scripts.
   - `scripts/secret-scan.sh`: gitleaks over the full history.
