@@ -70,6 +70,7 @@ The cook sets the scope of a save. When the cook's instruction and this table di
 - To make a slug from a title: write it in lowercase, write each accented letter without its accent, turn every run of characters other than the letters `a` to `z` and the digits into one hyphen, and drop a hyphen from the start or the end. "Roasted Carrots, Two Ways" becomes `roasted-carrots-two-ways`. No two cards share a slug, whatever their categories.
 - The category is the folder. Its name is yours to choose, such as `mains`, `sides`, or `baked-goods`, and it is made from the name you choose the way a slug is made from a title.
 - A cook log lives at `cook-logs/<slug>/<YYYY-MM-DD>.md`, named for the day of the cook.
+- A council run record, written only when the cook asks to save a council's run, lives at `council-runs/<slug>/<YYYY-MM-DD>.md`, from `templates/council-run.md`. It changes no card, version, or status.
 - A source packet, the exact text the cook approved, lives at `.sources/<slug>/<YYYY-MM-DD>.md`. Git ignores that folder, so a packet is never committed.
 - `recipes/INDEX.md` is generated from the cards by `python3 scripts/build-index.py`. Run it after adding or changing a card, and never edit the index by hand. `python3 scripts/build-index.py --check` fails when the index is out of date.
 - The block at the top of a card repeats `version`, `status`, and `evidence` for scripts. Write each value as a plain word with no quotation marks, and keep the block and the lines under the title in step.
