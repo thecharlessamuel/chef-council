@@ -86,6 +86,13 @@ check, `tests/`, `chat/`, `.agents/skills/chef-council/`, `AGENTS.md`,
   single-context run has no rounds, so a one-context debate is not logged as
   single-context. It waits for the maintainer to merge #41.
 - 2026-12-12 session 1 ends blocked on the maintainer's merges of #41 and #40.
+- 2026-12-12 the maintainer merged #39, #41 and #40; #39 landed early, so the
+  log and results continue on `piece/cos-2221-plan-closeout`, whose PR opens at
+  close-out. Resumed for `moderator-skill` at his word.
+- 2026-12-12 `moderator-skill`: PR #42 opened, review approve; B19 (no debate at
+  the stove) added after B04, a one-context run is recorded as single-context
+  with no rounds, the skill stays in one SKILL.md. Waits for the maintainer to
+  merge #42; close-out follows.
 
 ## Results
 
