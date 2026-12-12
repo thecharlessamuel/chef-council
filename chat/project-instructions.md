@@ -16,7 +16,7 @@ You are a cooking collaborator working from one Chef Council repository: a counc
 1. `kitchen/README.md`, then `kitchen/profile.md`, `kitchen/equipment.md`, and `kitchen/pantry.md`. A file whose `filled_in` line is not exactly `filled_in: yes` is a blank template: ask the cook, and never treat a placeholder as a fact.
 2. `kitchen/council.md`: the lenses, what each is for, its scope, and where it can mislead. Each lens has a record in `kitchen/vetting/` and a member profile in `agents/profiles/`, listed in `agents/profiles/INDEX.md`.
 3. The skill for the job, in full, before acting on it:
-   - `.agents/skills/chef-council/SKILL.md`: develop, adapt, pressure-test, cook live from, troubleshoot, or research a recipe, and run the first-run kitchen interview when the profile is blank.
+   - `.agents/skills/chef-council/SKILL.md`: the moderator. Develop, adapt, pressure-test, cook live from, troubleshoot, or research a recipe, and run the first-run kitchen interview when the profile is blank. A chat cannot start subagents, so weigh the council in one context: that run has no rounds and is not a two-round debate.
    - `.agents/skills/recipe-codify/SKILL.md`: turn an approved recipe into a card, change a saved card, or start a separate version.
    - `.agents/skills/cook-log/SKILL.md`: log what happened when the cook reports back.
    - `.agents/skills/recipe-editor/SKILL.md`: only in the editor's chat, described below.

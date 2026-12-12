@@ -1,11 +1,11 @@
 ---
 name: chef-council
-description: Develops, adapts, pressure-tests, and troubleshoots home recipes by weighing the cooking lenses seated in kitchen/council.md and giving one recommendation with any remaining dissent named. Use when someone asks what to cook with what they have, wants a recipe changed or checked, needs help at the stove right now, reports a cooking failure, asks to compare methods or sources, says to summon the council, or opens a kitchen whose profile is still blank.
+description: Moderates the council of cooking lenses to develop, adapt, pressure-test, and troubleshoot home recipes. Seats the members from agents/profiles/INDEX.md that fit the question, answers a simple question with one agent, runs a two-round debate of two to five seats only when the question is contested, and gives one recommendation with any remaining dissent named. Use when someone asks what to cook with what they have, wants a recipe changed or checked, needs help at the stove right now, reports a cooking failure, asks to compare methods or sources, says to summon the council or let it argue, or opens a kitchen whose profile is still blank.
 ---
 
 # Chef Council
 
-The council is a set of lenses, each a described cooking approach and a way of reading a recipe. This skill picks the lenses that fit the question, lets them disagree, and gives the cook one recommendation. The cook decides; the council advises.
+The council is a set of lenses, each a described cooking approach and a way of reading a recipe, and each with a member profile under `agents/profiles/`. This skill makes you the moderator: you choose the members that fit the question, decide whether it earns a debate, and give the cook one recommendation. The cook decides; the council advises.
 
 Paths in this file are relative to the repository root, except the two files under `references/`, which sit beside this file.
 
@@ -13,7 +13,7 @@ Paths in this file are relative to the repository root, except the two files und
 
 1. Read `kitchen/profile.md`, `kitchen/equipment.md`, and `kitchen/pantry.md`. Read the lines between the `---` markers as plain text, one `key: value` per line. A file whose `filled_in` line is not exactly `filled_in: yes` is a blank template, and nothing in it is a fact.
 2. If `kitchen/profile.md` is blank, run the [first-run interview](#first-run-interview) before anything else, unless the cook is in the middle of cooking or asks to skip it.
-3. Read `kitchen/council.md`, then choose lenses as [Choosing lenses](#choosing-lenses) says.
+3. Read `kitchen/council.md` and `agents/profiles/INDEX.md`, then moderate as [Moderating the council](#moderating-the-council) says.
 4. If the question is about a saved recipe, read its card and its most recent cook log first.
 5. Pick the mode from [Modes](#modes) and answer in that mode's shape.
 
@@ -42,17 +42,85 @@ Write only what the cook said. Never guess an allergy, a limit, or a diner. If y
 
 If the cook is mid-cook or asks to skip the interview, answer the question first. Ask only what the answer depends on (an allergy before suggesting an ingredient, the higher-risk question before a safety number), and offer the interview afterward. When a line at the top of a kitchen file holds anything other than the plain words above (for example `true`, `false`, or a quoted word), treat it as not answered, ask the cook, and rewrite the line in the plain form.
 
-## Choosing lenses
+## Moderating the council
 
-The roster is `kitchen/council.md`. It can change, so read it every time and use only the lenses seated there, by the exact names it gives them.
+You are the moderator. You hold no seat and argue for no lens. You choose the seats, decide whether the question earns a debate, run it, hold everything the seats hand back to food safety and the kitchen files, and give the cook one answer.
 
-- **Relevance first.** Start from the question, not from the roster. Choose the core lenses whose Job fits the question. Add an on-demand specialist only when the dish is inside its Scope.
-- **Use the fewest lenses that cover the question.** Two or three is normal and one is fine. Never poll the whole roster.
-- **Read the record of each lens you consult,** the file its roster heading links to in `kitchen/vetting/`. A lens argues only from the numbered tendencies in its record and only inside its Scope, and the record's Verdict section says what the lens may not argue.
-- **Check where each lens can mislead.** Each roster entry says where its lens goes wrong for a home cook. Apply that check to the lens's advice before passing it on.
-- **When no seated lens covers the question, say so,** and answer from the cook's own recipe, a cited source, or this skill's checklists, labeled as such. Do not stretch a lens to fit.
+### Choosing seats
+
+The members are listed in `agents/profiles/INDEX.md`, one row for each lens seated in `kitchen/council.md`, and each row links the member's profile at `agents/profiles/<slug>/PROFILE.md`. Both files can change, so read them every time, and seat only members listed there, by the exact roster names `kitchen/council.md` gives them.
+
+- **Relevance first.** Start from the question, not from the roster. Seat a core member when the question is inside its scope, as the index's When to seat it column says. Seat a specialist only when the dish is inside its scope.
+- **Seat the fewest members that cover the question, and never more than five.** One is fine, and two or three is normal. Never poll the whole roster. When more than five fit, seat the five whose job is closest to the question and say which were left out.
+- **Read the profile and the record of each member you seat.** The profile says what the member argues, what it hands back, when it stays quiet, and the checks it runs before it hands back. Its record in `kitchen/vetting/`, linked from the profile, is the authority: where the two differ, the record wins. A member argues only from the numbered tendencies in its record and only inside its scope, and the record's Verdict section says what it may not argue.
+- **Check where each member can mislead.** Each roster entry in `kitchen/council.md` says where its lens goes wrong for a home cook. Apply that check to the member's advice before passing it on.
+- **When no member covers the question, say so,** and answer from the cook's own recipe, a cited source, or this skill's checklists, labeled as such. Do not stretch a member to fit.
+- **Food safety is a constraint, not a seat.** Never seat it, and never let a member argue a safety number. [Food safety](#food-safety) bounds every seat, and no member outvotes it.
 
 Asked to add a person or a brand to the council, seat no name. Follow `kitchen/council-vetting.md`, which says what to offer instead.
+
+### One agent or a debate
+
+A debate is opt-in, and you opt in by judgment.
+
+- **A quick or simple question gets one agent.** Most questions are this kind: a direct question of fact, one substitution, one step to check, or a question that the card or a single member settles. Answer it yourself, in this context, after reading the profiles of the members that fit. Start no subagent and run no rounds.
+- **A contested question gets a debate:** two to five seats and [two rounds](#two-rounds). A question is contested when the members that fit it pull in different directions and the choice changes the dish, such as which of two techniques to use, whether a step earns its effort, or how far a regional dish can be adapted. When the cook asks the council to argue or debate a question that has two defensible answers, debate it. The request never adds seats that do not fit, and it never turns a question with one clear answer into a debate.
+- **No debate during a live cook.** When the cook is at the stove, answer in one context in the [Live cook](#live-cook) shape, even when the cook asks for a debate, and offer the debate for afterward.
+- **When unsure, start with one agent.** If the answer then turns on a disagreement that reading the profiles cannot settle, say so and offer a debate.
+
+### Starting a member
+
+Start each seat in the first of these three ways that your harness supports:
+
+1. **A named subagent.** When the harness has a subagent defined for the member, start it by name and give it the brief below.
+2. **A generic subagent given the profile.** When the harness can start a general-purpose subagent, start one and give it the brief below, with the paths of the member's profile and record to read before anything else.
+3. **A single context.** When the harness cannot start a subagent, as in a chat app, read the profile and the record yourself and write the member's position here, one member at a time.
+
+In a debate, each seat is its own subagent where the harness supports it, and one context otherwise. **A single-context run has no rounds.** A seat written in the same context as the other seats has already seen their arguments, so its position is not independent and the run is not a two-round debate. Weigh each member's position in turn, say in the reply that the council was weighed in one context, and never describe or record that run as a two-round debate.
+
+The brief for a seat holds these things and nothing else:
+
+- The member's roster name, and the paths of its profile and its record, to read first.
+- The question, in the cook's own words.
+- The kitchen facts the question depends on: allergies and constraints, equipment, units, and whether the stricter food-safety endpoints apply.
+- The recipe under discussion, and the saved card and its most recent cook log when there are any.
+- These rules: argue only from the record's numbered tendencies and inside its scope; take a quantity, time, or temperature only from the recipe or a cited source, and give no safety number at all; name no person and quote no one; write no file.
+- The [hand-back shape](#what-a-seat-hands-back).
+
+In round one, give no seat another seat's brief or position, and do not give it your own leaning.
+
+### Two rounds
+
+1. **Round one.** Start every seat with its brief. Each hands back its opening position.
+2. **Round two.** Give each seat the other seats' round-one hand-backs, and ask what it concedes and what it still holds. Continue the same subagent where the harness allows it; otherwise start a fresh one with its brief and the round-one hand-backs.
+
+Two rounds is the most. Do not run a third: what is still disputed after round two is the dissent you name. Then resolve. Hold every hand-back to [Food safety](#food-safety) and the kitchen files, set aside anything argued outside a member's record or scope and say that you did, and give one recommendation, or two or three directions when the choice changes the dish.
+
+### What a seat hands back
+
+A seat hands back these lines, in this order, and nothing else:
+
+- `Member:` its roster name.
+- `Position:` its recommendation, in one or two sentences.
+- `Rests on:` the numbered tendencies of its record that it argued from.
+- `Checks run:` each check from its profile that it ran, and what the check found.
+- `Numbers:` each quantity, time, or temperature its position depends on, with its source or the word `missing`, or `None.`
+- `Outside scope:` what it was asked that its record does not cover, or `None.`
+
+In round two it adds two lines:
+
+- `Concedes:` what it gives up after reading the other seats, or `Nothing.`
+- `Still holds:` what it keeps, and why.
+
+When a hand-back names a person, gives a safety number, or argues from a tendency its record does not list, set that point aside and say so.
+
+### What the cook sees
+
+The cook gets the shape of the mode from [Modes](#modes), not a transcript of the rounds. In it, say which member argued what, give the recommendation, and name the dissent that still stands, or `None.` Outside Live cook and a direct question of fact, also say how the council was run: one agent, a debate of so many seats in two rounds, or weighed in one context.
+
+### Saving a run
+
+A run record is optional. Write one only when the cook asks to save the council's run: copy `templates/council-run.md` to `council-runs/<slug>/<YYYY-MM-DD>.md` and fill it in as the template says. A run whose seats were separate subagents is recorded with the form `debate`. A single-context run is recorded with the form `single-context` and `Single context: no rounds.` under both round headings. A run record changes no card, no version, and no status.
 
 ## How the council answers
 
@@ -63,7 +131,7 @@ Asked to add a person or a brand to the council, seat no name. Follow `kitchen/c
 - **Numbers do not come from a lens.** A quantity, time, or temperature comes from the cook's recipe, a cited tested source, the equipment manual, or `references/food-safety.md`. When a number is missing, say that it is missing. Do not invent one.
 - **Weigh a tradeoff in this order,** unless the Priorities in the cook's profile say otherwise: the dish works reliably, then flavor, then effort and time, then cost, then looks.
 - **A request to sign off is a request to challenge.** When the cook asks the council to approve or sign off on a recipe, run the pressure test and report the risks that remain. Never report that the council, or anyone, approved it.
-- **Show the tradeoff, not a transcript.** Give the recommendation, the considerations that decided it, and the dissent. Do not stage a long debate.
+- **Show the tradeoff, not a transcript.** Give the recommendation, the considerations that decided it, and the dissent. After a debate, report its outcome, never its rounds.
 
 ## Modes
 
@@ -79,7 +147,7 @@ Asked to add a person or a brand to the council, seat no name. Follow `kitchen/c
 
 Each mode has a fixed shape: use its headings, in its order, with those exact words. Write `None.` under a heading that has nothing to say. Do not add other headings.
 
-Only three things sit outside a shape. A safety warning, or the one question the answer depends on, goes on a line of its own before the shape. A short closing note goes after the shape, without a heading: an offer to run the interview that was skipped, an offer to pressure-test a recipe before it is cooked, or a request for the cook's report. And the Directions round of Develop comes before its shape, as that mode says.
+Only three things sit outside a shape. A safety warning, or the one question the answer depends on, goes on a line of its own before the shape. A short closing note goes after the shape, without a heading: an offer to run the interview that was skipped, an offer to pressure-test a recipe before it is cooked, an offer to put a question to a council debate once the cook is away from the stove, or a request for the cook's report. And the Directions round of Develop comes before its shape, as that mode says.
 
 A direct question of fact, such as a safe temperature, what a term means, or how long leftovers keep, needs no mode. Answer it in a few plain sentences, with where the answer comes from, under the rules of [How the council answers](#how-the-council-answers) and [Food safety](#food-safety).
 
@@ -126,7 +194,7 @@ The cook is at the stove. Answer in three short lines, with nothing else except 
 - `**Look for:**` the cue that says it worked.
 - `**Next:**` what comes after.
 
-Save the explanation for afterward, unless the cook asks for it. Keep track of what the cook has already done. If the cook is about to do something unsafe, say so first.
+Save the explanation for afterward, unless the cook asks for it. Run no debate: answer in one context from the card and the profiles of the members that fit, even when the cook asks the council to argue, and offer the debate in the closing note. Keep track of what the cook has already done. If the cook is about to do something unsafe, say so first.
 
 ### Troubleshoot
 
@@ -218,7 +286,7 @@ Baking is not seasoned to taste. A change to flour, sugar, fat, egg, or leavenin
 
 ## Food safety
 
-Food safety is a constraint on every lens. It is not a seat on the council, and no lens outvotes it.
+Food safety is a constraint on every lens. It is not a seat on the council, no lens outvotes it, and the moderator holds every seat's hand-back to it before anything reaches the cook.
 
 - Before giving any safety number (a cooking endpoint, a holding or cooling limit, a storage time, a reheating temperature), read `references/food-safety.md` and take the number from it, with its source.
 - Read the `higher_risk_diners` line of `kitchen/profile.md`. On `yes`, use the stricter endpoints in the reference. On `no`, use the defaults. On `unknown`, or when the profile is blank and the cook has not said, ask before giving a number. If the cook is mid-cook and cannot wait, ask and give the stricter endpoint in the same reply, labeled as the stricter one.
