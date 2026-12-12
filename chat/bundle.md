@@ -915,7 +915,7 @@ When a hand-back names a person, gives a safety number, or argues from a tendenc
 
 ### What the cook sees
 
-The cook gets the shape of the mode from [Modes](#modes), not a transcript of the rounds. In it, say which member argued what, give the recommendation, and name the dissent that still stands after round two, or `None.` Say how the council was run: one agent, a debate of so many seats in two rounds, or weighed in one context.
+The cook gets the shape of the mode from [Modes](#modes), not a transcript of the rounds. In it, say which member argued what, give the recommendation, and name the dissent that still stands, or `None.` Outside Live cook and a direct question of fact, also say how the council was run: one agent, a debate of so many seats in two rounds, or weighed in one context.
 
 ### Saving a run
 
