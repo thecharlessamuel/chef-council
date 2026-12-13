@@ -1,7 +1,8 @@
 # Profiles and a moderator for the council
 
-Plan for a parallel build, kept to one page. Status: approved 2026-12-12 (the
-maintainer's recorded answers stand in for the approval).
+Plan for a parallel build, kept to one page. Status: closed 2026-12-12;
+approved 2026-12-12 (the maintainer's recorded answers stand in for the
+approval).
 
 ## Goal
 
@@ -86,6 +87,25 @@ check, `tests/`, `chat/`, `.agents/skills/chef-council/`, `AGENTS.md`,
   single-context run has no rounds, so a one-context debate is not logged as
   single-context. It waits for the maintainer to merge #41.
 - 2026-12-12 session 1 ends blocked on the maintainer's merges of #41 and #40.
+- 2026-12-12 the maintainer merged #39, #41 and #40; #39 landed early, so the
+  log and results continue on `piece/cos-2221-plan-closeout`, whose PR opens at
+  close-out. Resumed for `moderator-skill` at his word.
+- 2026-12-12 `moderator-skill`: PR #42 opened, review approve; B19 (no debate at
+  the stove) added after B04, a one-context run is recorded as single-context
+  with no rounds, the skill stays in one SKILL.md. Waits for the maintainer to
+  merge #42; close-out follows.
+- 2026-12-12 merges, all by the maintainer: #39 plan at 22:51:05Z (merge
+  `43ebfd9`), #41 `profiles` at 22:51:08Z (`2e1a978`), #40
+  `council-run-template` at 22:51:53Z (`920e506`), #42 `moderator-skill` at
+  23:44:59Z (`47c5934`).
+- 2026-12-12 CI: #39 and #41 were merged without `[skip ci]` in the merge
+  commit, so one GitHub Actions run was queued on `main` and then cancelled,
+  with no result; #40 and #42 were merged with `[skip ci]`, and no run started.
+  Every piece landed on local checks.
+- 2026-12-12 close-out: every piece landed, none parked. No lessons: nothing
+  parked and nothing broke after landing. The plan's own PR #39 has no
+  `Started:` line, so it has no row below. The plan is closed; this close-out
+  PR is the maintainer's to merge.
 
 ## Results
 
@@ -94,3 +114,6 @@ its merge time; a parked piece gets `-`.
 
 | Piece | PR | Start to merged (min) | Outcome |
 | --- | --- | --- | --- |
+| `profiles` | #41 | 27 | landed |
+| `council-run-template` | #40 | 28 | landed |
+| `moderator-skill` | #42 | 49 | landed |
